@@ -1,5 +1,22 @@
 This page contains usage notes and examples for the scripts used to collect map tiles and verified building polygons.  Note that most of these scripts contain little error handling as they are largely one-off runs.
 
+## Install
+
+You'll need `python 3+` with `pip` and `virtualenv`.  The following should get you started:
+
+The following should get you started on Mac:
+
+```
+virtualenv env
+source env/bin/activate
+
+pip install jupyter ipython numpy scipy scikit-learn geojson requests opencv-contrib-python matplotlib tqdm
+
+# tensorflow
+pip install https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-1.12.0-py3-none-any.whl
+pip install tensorflow-hub
+```
+
 
 ## Enumerate Projects
 
