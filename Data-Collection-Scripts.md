@@ -119,6 +119,4 @@ Similar to above, we can run this for a whole project using:
 for project in `ls -1 data/validated_tasks/`; do echo "Project: $project" && python scripts/fetch_bing_tiles.py -t "data/validated_tasks/$project" -z 18; done
 ```
 
-Run this once for each level of zoom we require, which I believe means 17, 18, 19.
-
-Notes: projects `3340, 3745, 5127` stalled so I terminated. Run this again, zoom level 18.
+Run this once for each level of zoom we require, which I believe means 17, 18, 19.  I might skip 19 as it will generate a lot of data and take around 7 days.
