@@ -120,3 +120,18 @@ for project in `ls -1 data/validated_tasks/`; do echo "Project: $project" && pyt
 ```
 
 Run this once for each level of zoom we require, which I believe means 17, 18, 19.  I might skip 19 as it will generate a lot of data and take around 7 days.
+
+## Generate Training and Truth
+
+This script starts with validated buildings.  It then finds corresponding map tiles, draws a separate black and white image containing building outlines, and saves both images alongside one another. 
+
+Usage looks like:
+
+```
+python scripts/generate_training_and_truth.py -b data/validated_buildings/2469-746-buildings.csv -z 18 -m data/map_tiles/
+Found 2951 map tiles containing complete quadkeys. Writing output under data/training
+100%|███████████████████████████████████████████████████████████| 2951/2951 [00:12<00:00, 238.67it/s]
+```
+
+And you'll have an output folder structure following the `{project_id} / {task_id} / {zoom_level}` pattern.  Each map tile is associated with its corresponding `truth` file by filename convention.  If you have a tile named `a132200332321103332.jpeg`, its truth will be stored in `a132200332321103332_truth.jpeg`.  
+
