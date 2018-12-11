@@ -135,3 +135,8 @@ Found 2951 map tiles containing complete quadkeys. Writing output under data/tra
 
 And you'll have an output folder structure following the `{project_id} / {task_id} / {zoom_level}` pattern.  Each map tile is associated with its corresponding `truth` file by filename convention.  If you have a tile named `a132200332321103332.jpeg`, its truth will be stored in `a132200332321103332_truth.jpeg`.  
 
+Also, as before, you can run this across a whole set of projects using:
+
+```
+for project in `ls -1 data/validated_buildings/`; do echo "Project: $project" && python scripts/generate_training_and_truth.py -b "data/validated_buildings/$project" -z 18 -m data/map_tiles/; done
+```
